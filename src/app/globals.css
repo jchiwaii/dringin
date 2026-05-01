@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Thunder";
+  src:
+    local("Thunder"),
+    url("/fonts/Thunder.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: #fdfdfd;
+  --foreground: #163300;
+  --font-thunder: "Thunder", "Arial Narrow", Arial, Helvetica, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-thunder);
+  --font-display: var(--font-thunder);
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-thunder);
+  overflow-x: hidden;
+}
+
+button,
+a {
+  letter-spacing: 0;
+}
+
+::selection {
+  background: #9fe870;
+  color: #163300;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
