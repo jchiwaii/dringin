@@ -22,7 +22,7 @@ const products = [
     name: "Berry Burst",
     note: "Deep berry flavor with a soft, naturally sweet lift.",
     price: "$5.49",
-    image: "/drinks/dringin-berry.png",
+    image: null,
     background: "#EEE5F0",
     wash: "#E4D2E8",
     accent: "#8B2450",
@@ -31,7 +31,7 @@ const products = [
     name: "Citrus Crush",
     note: "Orange-forward refreshment for long, hot afternoons.",
     price: "$4.79",
-    image: "/drinks/dringin-orange.png",
+    image: null,
     background: "#FAE4D6",
     wash: "#F6D3BE",
     accent: "#F15C22",
@@ -193,14 +193,18 @@ function ProductCard({ product }: { product: (typeof products)[number] }) {
       >
         Fresh
       </p>
-      <Image
-        src={product.image}
-        alt={`${product.name} bottle`}
-        width={360}
-        height={520}
-        className="relative z-10 mx-auto -mt-10 h-[25rem] w-auto object-contain"
-        unoptimized
-      />
+      {product.image ? (
+        <Image
+          src={product.image}
+          alt={`${product.name} bottle`}
+          width={360}
+          height={520}
+          className="relative z-10 mx-auto -mt-10 h-[25rem] w-auto object-contain"
+          unoptimized
+        />
+      ) : (
+        <div className="relative z-10 mx-auto -mt-10 h-[25rem]" />
+      )}
       <div className="relative z-20 -mt-10 flex min-h-28 items-center justify-between gap-5 rounded-[1.4rem] bg-white px-6 py-5 text-[#163300] shadow-[0_18px_45px_rgba(20,51,0,0.1)]">
         <div>
           <h3 className="text-4xl font-black leading-none">{product.name}</h3>
@@ -341,24 +345,17 @@ export default function Home() {
           </p>
 
           <Image
-            src="/drinks/hero-juicy-can.png"
+            src="/hero.png"
             alt="Juicy fresh drink can with fruit splash"
-            width={760}
-            height={900}
+            width={3919}
+            height={3919}
             priority
-            className="absolute left-1/2 top-[6.2rem] z-20 h-[36rem] w-auto -translate-x-1/2 object-contain drop-shadow-[0_42px_45px_rgba(0,0,0,0.35)] md:top-[3.6rem] md:h-[45rem]"
+            className="absolute left-1/2 top-[4.8rem] z-20 h-[39rem] w-auto -translate-x-1/2 object-contain drop-shadow-[0_42px_45px_rgba(0,0,0,0.35)] md:top-[1.6rem] md:h-[50rem]"
             unoptimized
           />
 
           <div className="absolute left-0 top-[23.5rem] z-30 hidden w-[16.25rem] rounded-[1.25rem] bg-[#9FE870] p-3 shadow-[24px_16px_74px_rgba(12,26,1,0.55)] sm:block md:left-[4rem] md:top-[25.6rem]">
-            <Image
-              src="/drinks/dringin-orange.png"
-              alt="Citrus Crush bottle"
-              width={360}
-              height={520}
-              className="mx-auto -mt-12 h-44 w-auto rotate-[-17deg] object-contain"
-              unoptimized
-            />
+            <div className="h-32" aria-hidden="true" />
             <div className="rounded-2xl bg-white p-3 text-[#163300]">
               <p className="text-[1.65rem] font-black uppercase leading-6">
                 A refreshing drink made from pure fruit juice
@@ -373,17 +370,6 @@ export default function Home() {
                 </span>
               </a>
             </div>
-          </div>
-
-          <div className="absolute right-2 top-[31rem] z-20 hidden h-60 items-end justify-center lg:flex">
-            <Image
-              src="/drinks/dringin-berry.png"
-              alt="Berry Burst bottle"
-              width={360}
-              height={520}
-              className="h-52 w-auto rotate-[18deg] opacity-70 blur-[1px]"
-              unoptimized
-            />
           </div>
         </div>
 
@@ -464,16 +450,7 @@ export default function Home() {
           </div>
 
           <div className="absolute right-[10%] top-20 z-10 hidden h-[34rem] w-[26rem] rotate-[13deg] bg-[#CFCFCF] lg:block" />
-          <div className="relative z-20 mt-20 flex min-h-[34rem] items-center justify-center lg:justify-end">
-            <Image
-              src="/drinks/dringin-berry.png"
-              alt="Berry Burst bottle"
-              width={360}
-              height={520}
-              className="h-[34rem] w-auto rotate-[-12deg] object-contain opacity-0 drop-shadow-[0_36px_45px_rgba(80,0,50,0.24)]"
-              unoptimized
-            />
-          </div>
+          <div className="relative z-20 mt-20 min-h-[34rem]" />
         </div>
       </section>
 
@@ -487,16 +464,6 @@ export default function Home() {
             unoptimized
           />
         </div>
-        <div className="absolute -right-24 bottom-0 h-72 w-72 rotate-[16deg] opacity-45 blur-sm">
-          <Image
-            src="/drinks/dringin-orange.png"
-            alt=""
-            fill
-            className="object-contain"
-            unoptimized
-          />
-        </div>
-
         <div className="relative z-10 mx-auto max-w-[85.5rem]">
           <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
             <p className="text-3xl font-bold text-[#FF6321]">Fresh picks</p>
